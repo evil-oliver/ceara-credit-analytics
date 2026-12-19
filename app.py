@@ -102,7 +102,16 @@ def carregar_instituicoes(caminho, versao):
     d["instituicao"]=d["instituicao"].astype("string").str.strip()
     d["saldo_credito"]=pd.to_numeric(d["saldo_credito"],errors="coerce")
     d=d.dropna(subset=["cnpj","instituicao","saldo_credito"])
-    d=d[d["cnpj"].ne("00000000") & d["instituicao"].ne("")]
+    # Preservar o identificador do Banco do Brasil na ESTBAN
+    banco_brasil = (
+        d["cnpj"].eq("00000000")
+        & d["instituicao"].str.upper().eq("BCO DO BRASIL S.A.")
+    )
+
+    d = d[
+        (d["cnpj"].ne("00000000") | banco_brasil)
+        & d["instituicao"].ne("")
+    ]
     nomes=d.sort_values("ano_mes").drop_duplicates("cnpj",keep="last").set_index("cnpj")["instituicao"]
     d["instituicao"]=d["cnpj"].map(nomes)
     return d
