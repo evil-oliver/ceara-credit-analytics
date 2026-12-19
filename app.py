@@ -18,23 +18,23 @@ CORES = {"Capital": VIOLETA, "Região Metropolitana": CIANO, "Interior": TURQUES
 st.markdown("""
 <style>
 /* Tema executivo: acompanha a configuração nativa em .streamlit/config.toml */
-.stApp {background:#101B2B; color:#E5EDF6;}
-[data-testid="stHeader"] {background:#101B2B;}
+
+
 .block-container {padding-top:4rem; padding-bottom:2rem;
 padding-left:clamp(1rem,2.1vw,2.2rem);padding-right:clamp(1rem,2.1vw,2.2rem);max-width:1680px;}
-[data-testid="stSidebar"] {background:#182638;border-right:1px solid #304154;}
-[data-testid="stMetric"] {background:#1B2B3D;border:1px solid #34485E;
+[data-testid="stSidebar"] {border-right:1px solid rgba(128,128,128,.20);}
+[data-testid="stMetric"] {background:rgba(128,128,128,.06);border:1px solid rgba(128,128,128,.25);
 border-top:3px solid #32C7B5;border-radius:12px;padding:14px 13px;
 min-height:126px;box-shadow:0 3px 12px #07101C55;transition:transform .15s ease;}
 [data-testid="stMetric"]:hover {transform:translateY(-2px);}
 [data-testid="stMetricLabel"] p {font-size:.78rem;font-weight:600;letter-spacing:.35px;
-text-transform:uppercase;color:#AEBFD1;white-space:normal;overflow-wrap:anywhere;}
-[data-testid="stMetricValue"],[data-testid="stMetricValue"] > div {color:#F5F8FC;
+text-transform:uppercase;color:inherit;white-space:normal;overflow-wrap:anywhere;}
+[data-testid="stMetricValue"],[data-testid="stMetricValue"] > div {color:inherit;
 font-size:clamp(1.1rem,1.7vw,1.8rem);font-weight:700;font-variant-numeric:tabular-nums;}
 [data-testid="stMetricDelta"] {font-size:.82rem;}
-[data-testid="stMetricDelta"] svg {color:#AEBFD1;}
+
 [data-testid="stVerticalBlockBorderWrapper"],[data-testid="stVerticalBlock"] > div[data-testid="stVerticalBlockBorderWrapper"] {
-background:#1B2B3D;border-color:#34485E !important;border-radius:13px;}
+background:rgba(128,128,128,.04);border-color:rgba(128,128,128,.25) !important;border-radius:13px;}
 /* O elemento com borda varia entre versões; a classe com :has mantém o isolamento dos cards. */
 [data-testid="stVerticalBlock"] [data-testid="stVerticalBlockBorderWrapper"] {
 box-shadow:0 3px 9px #07101C22;}
@@ -44,15 +44,15 @@ box-shadow:0 3px 9px #07101C22;}
 [data-testid="stCaptionContainer"] p {font-size:.84rem;line-height:1.45;}
 .stTabs [data-baseweb="tab-list"] {gap:8px;}
 button[data-baseweb="tab"] {font-size:.91rem;font-weight:600;padding:.7rem .75rem;}
-button[data-baseweb="tab"][aria-selected="true"] {color:#32C7B5;}
+
 .stTabs [data-baseweb="tab-highlight"] {background:#32C7B5;}
 .hero {background:linear-gradient(115deg,#1B3445,#17344A);
 border:1px solid #344B60;border-left:4px solid #32C7B5;border-radius:12px;
 padding:19px 24px;margin-bottom:13px;}
 .hero h1 {color:#F5F8FC;margin:0;font-size:1.8rem;padding:0;line-height:1.25;}
 .hero p {color:#B9D0DF;margin:6px 0 0;font-size:.95rem;}
-[data-testid="stCaptionContainer"] {color:#B4C3D3;}
-[data-testid="stSidebar"] button[kind="primary"] {background:#32C7B5;color:#10212B;}
+
+
 footer {visibility:hidden;}
 @media(max-width:768px){.block-container{padding-left:1rem;padding-right:1rem;}
 .hero{padding:16px;}.hero h1{font-size:1.4rem;}}
@@ -225,7 +225,7 @@ def apresentar(fig, chave, altura=330, rosca=False, horizontal=False):
         dict(l=12,r=70,t=26,b=28) if horizontal else dict(l=72,r=22,t=36,b=55))
     fig.update_layout(height=altura,margin=margem,
         paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Arial, sans-serif",size=12,color=AZUL),
+        font=dict(family="Arial, sans-serif",size=12),
         separators=",.",legend=dict(orientation="h",x=0,y=1.07,yanchor="bottom",font=dict(size=11)),
         hoverlabel=dict(bgcolor="#17283A",font_color="#F5F8FC",bordercolor="#50657D"))
     if rosca:
@@ -233,8 +233,8 @@ def apresentar(fig, chave, altura=330, rosca=False, horizontal=False):
     else:
         fig.update_xaxes(automargin=True,title_standoff=12,zeroline=False,showgrid=False)
         fig.update_yaxes(automargin=True,title_standoff=14,zeroline=False,
-            showgrid=not horizontal,gridcolor="#344759")
-    st.plotly_chart(fig,use_container_width=True,theme=None,
+            showgrid=not horizontal,gridcolor="rgba(128,128,128,.22)")
+    st.plotly_chart(fig,use_container_width=True,theme="streamlit",
         config={"displaylogo":False,"scrollZoom":False},key=chave)
 
 def barras(t,nome,valor,chave,formato="moeda",n=None,cores=None,altura=None):
@@ -259,7 +259,7 @@ def barras(t,nome,valor,chave,formato="moeda",n=None,cores=None,altura=None):
     cor=[cores.get(x,TURQUESA) for x in t[nome]] if cores else [
         TURQUESA if v>=0 else LARANJA for v in t[valor]]
     fig=go.Figure(go.Bar(x=t[valor],y=t[nome],orientation="h",marker_color=cor,
-        text=labels,textposition="outside",textfont=dict(color=AZUL,size=12),
+        text=labels,textposition="outside",textfont=dict(size=12),
         cliponaxis=False,customdata=full,hovertemplate="%{y}<br>%{customdata}<extra></extra>"))
     maximo=max(t[valor].max(),0)
     minimo=min(t[valor].min(),0)
@@ -276,12 +276,12 @@ def rosca(labels,values,cores,centro,chave,monetario=False,altura=285):
         st.info("Composição percentual não disponível neste recorte.")
         return
     fig=go.Figure(go.Pie(labels=labels,values=values,hole=.66,sort=False,
-        marker=dict(colors=cores,line=dict(color="#1B2B3D",width=2)),
-        textinfo="percent",textposition="inside",insidetextfont=dict(color="#FFFFFF",size=12),
+        marker=dict(colors=cores,line=dict(width=0)),
+        textinfo="percent",textposition="outside",outsidetextfont=dict(size=13),automargin=True,
         customdata=[reais(v) if monetario else num(v) for v in values],
         hovertemplate="%{label}<br>%{customdata}<br>%{percent}<extra></extra>"))
     fig.update_layout(annotations=[dict(text=centro,x=.5,y=.5,showarrow=False,
-        font=dict(size=15,color=AZUL))])
+        font=dict(size=15))])
     apresentar(fig,chave,altura,rosca=True)
 
 def crescimento_municipal(base,inicio,fim):
