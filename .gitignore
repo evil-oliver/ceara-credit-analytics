@@ -1,0 +1,27 @@
+# Ambiente virtual
+.cred/
+.venv/
+venv/
+
+# Arquivos tempor?rios
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.log
+
+# Credenciais
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Arquivos locais
+.vscode/
+Thumbs.db
+
+# Dados brutos volumosos
+dados/brutos/
+
+# Arquivos tempor?rios do SQLite
+*.db-journal
+*.db-wal
+*.db-shm
