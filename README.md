@@ -2,6 +2,8 @@
 
 **Observatório de Crédito e Desenvolvimento Regional**
 
+**Autores:** Lucyana Sousa e Evilasio Oliveira
+
 Projeto final do módulo de Python para Dados — Digital College.
 
 [**Acessar o dashboard publicado**](https://ceara-credit-analytics.streamlit.app/) · [Repositório GitHub](https://github.com/evil-oliver/ceara-credit-analytics)
@@ -290,7 +292,7 @@ Possíveis evoluções: integração de indicadores de renda, PIB municipal e at
 
 ## 13. Desenvolvimento e uso de inteligência artificial
 
-O projeto foi construído de forma incremental, com execução e validação dos resultados pelo estudante no ambiente local. A inteligência artificial foi utilizada como apoio à aprendizagem, à organização da arquitetura, à revisão de código, ao tratamento de erros, às sugestões de visualização e à documentação.
+O projeto foi construído de forma incremental, com execução e validação dos resultados pela dupla no ambiente local. A inteligência artificial foi utilizada como apoio à aprendizagem, à organização da arquitetura, à revisão de código, ao tratamento de erros, às sugestões de visualização e à documentação.
 
 As decisões metodológicas e as interpretações foram discutidas ao longo do desenvolvimento, incluindo o recorte temporal, a preservação dos valores ausentes, a diferenciação entre saldo e liberação de crédito e a escolha das visualizações.
 
