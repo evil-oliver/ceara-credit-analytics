@@ -58,7 +58,7 @@ O PostgreSQL foi utilizado no ambiente de desenvolvimento. O SQLite foi escolhid
 
 ## 4. Estrutura do projeto
 
-A estrutura abaixo representa os componentes desenvolvidos localmente. A versão publicada do aplicativo necessita do arquivo `app.py`, do banco SQLite, das dependências e da configuração visual. A inclusão dos notebooks e demais artefatos no repositório deve ser feita após revisão de segurança.
+A estrutura abaixo representa os componentes desenvolvidos localmente. A versão publicada do aplicativo necessita do arquivo `app.py`, do banco SQLite, das dependências e da configuração visual. Os notebooks e dados tratados foram publicados após revisão de segurança.
 
 ```text
 ceara-credit-analytics/
@@ -208,9 +208,23 @@ Os resultados abaixo correspondem ao recorte estadual integral, sem filtros, e �
 | Variação nominal entre as duas referências | +23,5% |
 | Crédito por habitante (setembro/2026) | R$ 8.691,37 |
 | Agências informadas (setembro/2026) | 365 |
-| Instituições financeiras distintas (setembro/2026) | 12 |
+| Instituições financeiras distintas (setembro/2026) | 13 |
 | Municípios com registro (setembro/2026) | 85 de 184 |
 | População estimada do Ceará utilizada | 9.268.836 |
+
+### Ranking das instituições — setembro de 2026
+
+| Instituição | Saldo aproximado |
+|---|---:|
+| Caixa Econômica Federal | R$ 35,79 bilhões |
+| Banco do Brasil | R$ 23,36 bilhões |
+| Banco do Nordeste | R$ 10,66 bilhões |
+| Itaú Unibanco | R$ 4,76 bilhões |
+| Santander | R$ 3,93 bilhões |
+
+As cinco maiores instituições concentram aproximadamente 97,4% da carteira registrada. O Banco do Brasil apresenta registros em 77 municípios.
+
+**Conciliação de qualidade:** a consulta SQL confirmou que a ESTBAN e a base analítica somavam exatamente R$ 80.558.928.648,00 na referência 09/2026, sem diferença. A divergência no ranking do aplicativo foi causada pela exclusão indevida do identificador ESTBAN `00000000`, associado ao Banco do Brasil. A regra foi corrigida para preservar esse registro válido, sem alterar as bases.
 
 ### Distribuição territorial da carteira — setembro de 2026
 
